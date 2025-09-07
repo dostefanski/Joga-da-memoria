@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Memória</title>
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧠%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <a href="index.html" class="back-arrow" aria-label="Voltar à página inicial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <h1>🧠 Jogo da Memória </h1>
+        </div>
+       
+
+    
+       
+        <section class="game-info" aria-label="Informações do jogo">
+            <div class="info-item">
+                <span class="info-label">Nível</span>
+                <span class="info-value" id="currentLevel">1</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Jogadas</span>
+                <span class="info-value" id="moves">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Tempo</span>
+                <span class="info-value" id="timer">00:00</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Pontos</span>
+                <span class="info-value" id="score">0</span>
+            </div>
+        </section>
+
+        <section class="difficulty-selector" aria-label="Seleção de dificuldade">
+            <button class="difficulty-btn active" data-difficulty="easy" aria-pressed="true">Fácil</button>
+            <button class="difficulty-btn" data-difficulty="medium" aria-pressed="false">Médio</button>
+            <button class="difficulty-btn" data-difficulty="hard" aria-pressed="false">Difícil</button>
+        </section>
+
+        <section class="controls" aria-label="Controles do jogo">
+            <button class="btn btn-primary" id="startBtn" aria-label="Iniciar novo jogo">Novo Jogo</button>
+            <button class="btn btn-secondary" id="hintBtn" aria-label="Solicitar dica">💡 Dica</button>
+            <button class="btn btn-secondary" id="pauseBtn" aria-label="Pausar jogo">⏸️ Pausar</button>
+        </section>
+
+        <main class="game-board" id="gameBoard" role="main" aria-label="Tabuleiro do jogo de memória"></main>
+
+        <div id="gameComplete" class="game-complete" style="display: none;">
+            <h2>🎉 Parabéns!</h2>
+            <p>Você completou o nível <span id="completedLevel"></span>!</p>
+            <p>Tempo: <span id="finalTime"></span> | Movimentos: <span id="finalMoves"></span></p>
+            <div id="achievements"></div>
+            <button class="btn btn-primary" id="nextLevelBtn" style="margin-top: 15px;">➡️ Próximo Nível</button>
+        </div>
+
+        <div id="victoryScreen" class="victory-screen" style="display: none;">
+            <div class="victory-content">
+                <span class="close-btn" id="victoryCloseBtn">&times;</span>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+
+                <h1 class="victory-title">🏆 PARABÉNS! 🏆</h1>
+                <p class="victory-subtitle">Você dominou o jogo de memória!</p>
+                
+                <div class="victory-stats">
+                    <div class="victory-stat">
+                        <span>🎯 Nível Final:</span>
+                        <span id="finalLevel">0</span>
+                    </div>
+                    <div class="victory-stat">
+                        <span>⏱️ Tempo Total:</span>
+                        <span id="totalTime">0</span>
+                    </div>
+                    <div class="victory-stat">
+                        <span>🎮 Movimentos:</span>
+                        <span id="totalMoves">0</span>
+                    </div>
+                    <div class="victory-stat">
+                        <span>⭐ Pontuação Final:</span>
+                        <span id="finalScore">0</span>
+                    </div>
+                </div>
+
+                <div id="finalAchievements" style="margin: 20px 0;"></div>
+
+                <div>
+                    <button class="victory-button" id="playAgainBtn">🎮 Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

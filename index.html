@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Memória</title>
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧠%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="floating-cards"></div>
+    
+    <div class="container">
+        <h1 class="game-title">Jogo da Memória</h1>
+        
+        <div class="brain-icon">
+            🧠
+        </div>
+        
+        <div class="buttons-container">
+            <button class="play-button" id="playBtn">
+                🎮 Jogar
+            </button>
+            
+            <button class="how-to-play-button" id="howToPlayBtn">
+                ❓ Como Jogar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Como Jogar -->
+    <div id="howToPlayModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Como Jogar ❓</h2>
+            <p>O objetivo é encontrar todos os pares de cartas idênticas e avançar pelos níveis!</p>
+            
+            <h3>Regras Básicas</h3>
+            <ul>
+                <li>Clique em uma carta para virá-la e revelar o emoji.</li>
+                <li>Clique em uma segunda carta. Se for um par, as duas permanecerão viradas.</li>
+                <li>Se não for um par, as cartas virarão novamente após um segundo.</li>
+                <li>Complete todos os pares para avançar ao próximo nível.</li>
+                <li>O jogo possui 5 níveis para completar a vitória total!</li>
+            </ul>
+
+            <h3>Sistema de Pontuação</h3>
+            <ul>
+                <li><strong>Par encontrado:</strong> +100 pontos base + bônus de tempo</li>
+                <li><strong>Bônus de tempo por par:</strong> Fácil (+10), Médio (+15), Difícil (+20)</li>
+                <li><strong>Bônus de conclusão:</strong> Até 3000 pontos extras por nível</li>
+                <li><strong>Usar dica:</strong> -20 pontos (revela um par por 1 segundo)</li>
+            </ul>
+
+            <h3>Dificuldades</h3>
+            <ul>
+                <li><strong>Fácil:</strong> 6 pares (3×4) - Ideal para iniciantes</li>
+                <li><strong>Médio:</strong> 8 pares (4×4) - Desafio equilibrado</li>
+                <li><strong>Difícil:</strong> 12 pares (4×6) - Para experts em memória</li>
+            </ul>
+            
+            <p class="modal-tip"><strong>Estratégia:</strong> Seja rápido para maximizar os bônus de tempo, mas use as dicas com moderação! 🧠✨</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>
+            <img class="footer-logo" src="logo sem texto.png" alt="Logo">
+            Code by Stefanski
+        </p>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>
